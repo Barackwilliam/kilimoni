@@ -98,6 +98,7 @@ Majina tu, bila values. Values zinakaa kwenye .env / Render (si kwenye git).
 - Bot haisalimii ("Shikamoo" hapana); inasema imejengwa na JamiiTek tu ikiulizwa moja kwa moja.
 - Majibu yanapangwa kwa WhatsApp (`whatsapp_format`): hakuna `**`, kwa sababu WhatsApp inaonyesha nyota.
 - Database iko kwenye account ya Supabase ya mteja, kupitia Session pooler (host ya direct ni IPv6 tu).
+- Injini mpya (V2.0): kila kisababishi kinapimwa peke yake + sehemu ya "jingine"; utambuzi = confidence ≥0.80, tofauti ≥0.25, Ishara kuu ≥1; "sijui" haibadilishi alama; visababishi ≤2; thamani zote ni za kuanzia na zinakaa kwenye mipangilio (9_Mipangilio), kwa sababu zitarekebishwa baada ya testing.
 
 ## 📐 Conventions
 - Naming: snake_case kwa Python; majina ya functions/maoni mengi kwa Kiswahili.
@@ -114,10 +115,10 @@ Imekamilika:
 - Uchunguzi wa mahindi kwa data ya sample ya MHD-007A–F; ushauri kutoka MHD-001…006.
 - Quality gate: benki ya mazungumzo 239, uelewa 214/225 bila AI; tests 257 zinapita.
 - Database imehamishiwa Supabase ya mteja; production kilimoni.co.tz (main = PR #36).
-- Hati ya muundo wa data (Kiingereza na Kiswahili) na template ya Excel ya uchunguzi (`Kilimoni_Diagnosis_Template_v1`) zimeandaliwa kwa mteja.
+- Hati ya muundo wa data (Kiingereza na Kiswahili), template v1, na majibu ya maswali sita ya mteja pamoja na `Kilimoni_Diagnosis_Template_v2` zimeandaliwa kwa mteja.
 
 Inaendelea:
-- Kusubiri KILIMONI LABS wakubali template mpya ya uchunguzi na kujaza data ya mahindi (visababishi 20–30).
+- Kusubiri KILIMONI LABS wakubali Template V2.0 na kujaza pilot ya mahindi (visababishi 20–30).
 
 ## 🐛 Bugs zinazojulikana
 - Uchunguzi: data ya sample ni ndogo (wadudu 4, magonjwa 2, dalili 2), dalili ni maandishi huru, na kila swali limefungwa kwa kisababishi kimoja, kwa hiyo maswali yanaweza kuonekana hayahusiani na alichosema mkulima.
@@ -125,9 +126,10 @@ Inaendelea:
 - Rate limits za Groq (plan ya bure) zinaweza kufanya AI irudi kwenye kanuni.
 
 ## 🎯 Hatua zinazofuata (kwa kipaumbele)
-1. Template ikikubaliwa: importer ya template mpya (1_Visababishi … 7_Vyanzo) na injini ya uchunguzi ya evidence matrix (kila jibu linabadilisha visababishi vyote; swali linachaguliwa kwa kutenganisha vizuri zaidi).
-2. Kupima data ya mahindi kwenye quality gate na mazungumzo halisi kabla ya live.
-3. Uamuzi wa plan ya kulipia ya API (rate limits).
-4. Data zinazokosekana: MHD-001 kamili, mbolea, masoko.
+1. V2.0 ikikubaliwa: importer ya V2.0 yenye ripoti ya makosa, injini ya evidence matrix (daftari la ushahidi, kisababishi cha pili kupitia Often_With, Alt_Question_ID kwa "sijui", AEZ kutoka kata), na ukurasa wa dashboard wa safu zenye makosa/zilizorudiwa/zisizokamilika.
+2. Scenarios 30–40 za wataalamu ziingie kwenye vipimo vya kiotomatiki.
+3. Kupima data ya mahindi kwenye quality gate na mazungumzo halisi kabla ya live.
+4. Uamuzi wa plan ya kulipia ya API (rate limits).
+5. Data zinazokosekana: MHD-001 kamili, mbolea, masoko.
 
 Ilisasishwa mwisho: 2026-12-05
